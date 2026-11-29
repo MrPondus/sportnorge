@@ -2,55 +2,194 @@
 <html lang="no">
 <head>
 <meta charset="UTF-8">
-<title>TvSport</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVSPORT - Sport på TV i dag</title>
+
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
 background:#0f172a;
 color:white;
-font-family:Arial,sans-serif;
-max-width:1000px;
-margin:auto;
-padding:20px;
 }
-h1{
+
+header{
+background:#111827;
+padding:20px;
+border-bottom:3px solid #ef4444;
+}
+
+.logo{
+font-size:40px;
+font-weight:bold;
 color:#ef4444;
 }
+
+nav{
+margin-top:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-right:20px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#ef4444;
+}
+
+.hero{
+padding:80px 20px;
+text-align:center;
+background:linear-gradient(135deg,#111827,#1e293b);
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+color:#cbd5e1;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:40px 20px;
+}
+
+.section-title{
+font-size:32px;
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
 .card{
 background:#1e293b;
-padding:20px;
-border-radius:10px;
-margin:15px 0;
+padding:25px;
+border-radius:15px;
+transition:0.3s;
 }
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+color:#ef4444;
+margin-bottom:10px;
+}
+
+.time{
+font-size:22px;
+font-weight:bold;
+margin:10px 0;
+}
+
+footer{
+background:#111827;
+text-align:center;
+padding:30px;
+margin-top:50px;
+color:#94a3b8;
+}
+
 </style>
+
 </head>
 <body>
 
-<h1>TVSPORT</h1>
+<header>
+
+<div class="logo">TVSPORT</div>
+
+<nav>
+<a href="#">I DAG</a>
+<a href="#">PREMIER LEAGUE</a>
+<a href="#">FORMEL 1</a>
+<a href="#">LANGRENN</a>
+<a href="#">SKISKYTING</a>
+<a href="#">ALPINT</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>SPORT PÅ TV I DAG</h1>
+
+<p>
+Premier League, Formel 1, Langrenn,
+Skiskyting og Alpint samlet på ett sted.
+</p>
+
+</section>
+
+<div class="container">
+
+<h2 class="section-title">Dagens høydepunkter</h2>
+
+<div class="grid">
 
 <div class="card">
-<h2>⚽ Premier League</h2>
-<p>Kamper på TV</p>
+<h3>⚽ Premier League</h3>
+<p>Liverpool - Arsenal</p>
+<div class="time">17:30</div>
+<p>Viaplay</p>
 </div>
 
 <div class="card">
-<h2>🏎 Formel 1</h2>
-<p>Grand Prix og kvalifisering</p>
+<h3>🏎 Formel 1</h3>
+<p>Qatar Grand Prix</p>
+<div class="time">19:00</div>
+<p>V Sport Motor</p>
 </div>
 
 <div class="card">
-<h2>🎿 Langrenn</h2>
-<p>Verdenscup og mesterskap</p>
+<h3>🎿 Langrenn</h3>
+<p>Verdenscup Ruka</p>
+<div class="time">11:30</div>
+<p>NRK 1</p>
 </div>
 
 <div class="card">
-<h2>🎯 Skiskyting</h2>
-<p>Verdenscup og VM</p>
+<h3>🎯 Skiskyting</h3>
+<p>Verdenscup</p>
+<div class="time">14:15</div>
+<p>NRK TV</p>
 </div>
 
 <div class="card">
-<h2>⛷ Alpint</h2>
-<p>Verdenscup og VM</p>
+<h3>⛷ Alpint</h3>
+<p>Storslalåm</p>
+<div class="time">09:30</div>
+<p>TV3</p>
 </div>
+
+</div>
+
+</div>
+
+<footer>
+
+TVSPORT © 2026
+
+</footer>
 
 </body>
 </html>
