@@ -1,122 +1,225 @@
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TVSPORT - Sport på TV i dag</title>
+
+<title>TvSport - Sport på TV</title>
 
 <style>
+
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--header:#111827;
+--red:#ef4444;
+--text:#ffffff;
+--muted:#94a3b8;
+}
 
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
 body{
-background:#0f172a;
-color:white;
+background:var(--bg);
+color:var(--text);
 }
 
 header{
-background:#111827;
+background:var(--header);
+border-bottom:3px solid var(--red);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.header-inner{
+max-width:1400px;
+margin:auto;
 padding:20px;
-border-bottom:3px solid #ef4444;
 }
 
 .logo{
-font-size:40px;
-font-weight:bold;
-color:#ef4444;
+font-size:38px;
+font-weight:900;
+color:var(--red);
+}
+
+.logo span{
+color:white;
 }
 
 nav{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
 margin-top:15px;
 }
 
 nav a{
-color:white;
+background:#1f2937;
+padding:10px 16px;
+border-radius:8px;
 text-decoration:none;
-margin-right:20px;
-font-weight:bold;
+color:white;
+font-size:14px;
+font-weight:600;
 }
 
 nav a:hover{
-color:#ef4444;
+background:var(--red);
 }
 
 .hero{
-padding:80px 20px;
+padding:60px 20px;
 text-align:center;
-background:linear-gradient(135deg,#111827,#1e293b);
+background:linear-gradient(
+135deg,
+#111827,
+#1e293b
+);
 }
 
 .hero h1{
-font-size:55px;
+font-size:54px;
 margin-bottom:15px;
 }
 
 .hero p{
 font-size:20px;
-color:#cbd5e1;
+color:var(--muted);
+}
+
+.days{
+display:flex;
+overflow:auto;
+gap:10px;
+padding:20px;
+background:#111827;
+}
+
+.day{
+background:#1e293b;
+padding:12px 18px;
+border-radius:8px;
+white-space:nowrap;
+font-weight:700;
 }
 
 .container{
-max-width:1200px;
+max-width:1400px;
 margin:auto;
-padding:40px 20px;
+padding:30px 20px;
+}
+
+.filters{
+display:flex;
+gap:10px;
+overflow:auto;
+margin-bottom:25px;
+}
+
+.filter{
+background:#1e293b;
+padding:10px 20px;
+border-radius:999px;
+white-space:nowrap;
+font-weight:600;
+}
+
+.events{
+display:grid;
+gap:15px;
+}
+
+.event{
+display:grid;
+grid-template-columns:120px 1fr 150px;
+gap:20px;
+align-items:center;
+background:var(--card);
+padding:20px;
+border-radius:12px;
+}
+
+.time{
+font-size:28px;
+font-weight:800;
+color:var(--red);
+}
+
+.title{
+font-size:22px;
+font-weight:700;
+margin-bottom:5px;
+}
+
+.league{
+color:var(--muted);
+}
+
+.channel{
+text-align:right;
+font-weight:700;
 }
 
 .section-title{
 font-size:32px;
-margin-bottom:25px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:20px;
-}
-
-.card{
-background:#1e293b;
-padding:25px;
-border-radius:15px;
-transition:0.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
-.card h3{
-color:#ef4444;
-margin-bottom:10px;
-}
-
-.time{
-font-size:22px;
-font-weight:bold;
-margin:10px 0;
+margin-bottom:20px;
 }
 
 footer{
+margin-top:60px;
 background:#111827;
+padding:40px;
 text-align:center;
-padding:30px;
-margin-top:50px;
-color:#94a3b8;
+color:var(--muted);
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:38px;
+}
+
+.event{
+grid-template-columns:1fr;
+text-align:left;
+}
+
+.channel{
+text-align:left;
+}
+
+.time{
+font-size:24px;
+}
+
+.title{
+font-size:18px;
+}
+
 }
 
 </style>
 
 </head>
+
 <body>
 
 <header>
 
-<div class="logo">TVSPORT</div>
+<div class="header-inner">
+
+<div class="logo">
+TV<span>SPORT</span>
+</div>
 
 <nav>
 <a href="#">I DAG</a>
@@ -127,11 +230,13 @@ color:#94a3b8;
 <a href="#">ALPINT</a>
 </nav>
 
+</div>
+
 </header>
 
 <section class="hero">
 
-<h1>SPORT PÅ TV I DAG</h1>
+<h1>SPORT PÅ TV</h1>
 
 <p>
 Premier League, Formel 1, Langrenn,
@@ -140,45 +245,140 @@ Skiskyting og Alpint samlet på ett sted.
 
 </section>
 
+<div class="days">
+
+<div class="day">I DAG</div>
+<div class="day">I MORGEN</div>
+<div class="day">TIRSDAG</div>
+<div class="day">ONSDAG</div>
+<div class="day">TORSDAG</div>
+<div class="day">FREDAG</div>
+
+</div>
+
 <div class="container">
 
-<h2 class="section-title">Dagens høydepunkter</h2>
+<div class="filters">
 
-<div class="grid">
+<div class="filter">Alle</div>
+<div class="filter">Premier League</div>
+<div class="filter">Formel 1</div>
+<div class="filter">Langrenn</div>
+<div class="filter">Skiskyting</div>
+<div class="filter">Alpint</div>
 
-<div class="card">
-<h3>⚽ Premier League</h3>
-<p>Liverpool - Arsenal</p>
-<div class="time">17:30</div>
-<p>Viaplay</p>
 </div>
 
-<div class="card">
-<h3>🏎 Formel 1</h3>
-<p>Qatar Grand Prix</p>
-<div class="time">19:00</div>
-<p>V Sport Motor</p>
+<h2 class="section-title">
+Dagens sendinger
+</h2>
+
+<div class="events">
+
+<div class="event">
+
+<div class="time">
+16:30
 </div>
 
-<div class="card">
-<h3>🎿 Langrenn</h3>
-<p>Verdenscup Ruka</p>
-<div class="time">11:30</div>
-<p>NRK 1</p>
+<div>
+<div class="title">
+Premier League
+</div>
+<div class="league">
+Kampinformasjon kommer fra API
+</div>
 </div>
 
-<div class="card">
-<h3>🎯 Skiskyting</h3>
-<p>Verdenscup</p>
-<div class="time">14:15</div>
-<p>NRK TV</p>
+<div class="channel">
+Viaplay
 </div>
 
-<div class="card">
-<h3>⛷ Alpint</h3>
-<p>Storslalåm</p>
-<div class="time">09:30</div>
-<p>TV3</p>
+</div>
+
+<div class="event">
+
+<div class="time">
+19:00
+</div>
+
+<div>
+<div class="title">
+Formel 1
+</div>
+<div class="league">
+Neste sesjon
+</div>
+</div>
+
+<div class="channel">
+V Sport
+</div>
+
+</div>
+
+<div class="event">
+
+<div class="time">
+11:30
+</div>
+
+<div>
+<div class="title">
+Langrenn Verdenscup
+</div>
+<div class="league">
+Renninformasjon
+</div>
+</div>
+
+<div class="channel">
+NRK
+</div>
+
+</div>
+
+<div class="event">
+
+<div class="time">
+14:15
+</div>
+
+<div>
+<div class="title">
+Skiskyting Verdenscup
+</div>
+<div class="league">
+Neste konkurranse
+</div>
+</div>
+
+<div class="channel">
+NRK
+</div>
+
+</div>
+
+<div class="event">
+
+<div class="time">
+09:30
+</div>
+
+<div>
+<div class="title">
+Alpint Verdenscup
+</div>
+<div class="league">
+Neste konkurranse
+</div>
+
+</div>
+
+<div class="channel">
+TV3
+</div>
+
 </div>
 
 </div>
