@@ -9,12 +9,12 @@
 
 <style>
 
-:root{
+:root {
 --bg:#0f172a;
 --card:#1e293b;
---red:#ef4444;
 --header:#111827;
---text:#fff;
+--red:#ef4444;
+--text:#ffffff;
 --muted:#94a3b8;
 }
 
@@ -22,7 +22,8 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+scroll-behavior:smooth;
 }
 
 body{
@@ -35,10 +36,11 @@ background:var(--header);
 border-bottom:3px solid var(--red);
 position:sticky;
 top:0;
+z-index:100;
 }
 
-.container{
-max-width:1300px;
+.header-inner{
+max-width:1400px;
 margin:auto;
 padding:20px;
 }
@@ -49,20 +51,30 @@ font-weight:900;
 color:var(--red);
 }
 
+.logo span{
+color:white;
+}
+
 nav{
 display:flex;
-flex-wrap:wrap;
 gap:10px;
+flex-wrap:wrap;
 margin-top:15px;
 }
 
 nav a{
-background:#1e293b;
+background:#1f2937;
 padding:10px 15px;
 border-radius:8px;
 text-decoration:none;
 color:white;
-font-weight:bold;
+font-size:14px;
+font-weight:700;
+transition:.2s;
+}
+
+nav a:hover{
+background:var(--red);
 }
 
 .hero{
@@ -77,78 +89,74 @@ background:linear-gradient(
 
 .hero h1{
 font-size:60px;
+margin-bottom:15px;
 }
 
 .hero p{
-margin-top:10px;
+font-size:20px;
 color:var(--muted);
+}
+
+.container{
+max-width:1300px;
+margin:auto;
+padding:30px 20px;
 }
 
 .section{
-padding:40px 20px;
-max-width:1300px;
-margin:auto;
+margin-top:60px;
 }
 
 .section h2{
+font-size:36px;
 margin-bottom:20px;
-font-size:32px;
-}
-
-.event{
-background:var(--card);
-padding:20px;
-border-radius:12px;
-margin-bottom:15px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.sport{
-font-size:22px;
-font-weight:bold;
-}
-
-.channel{
-color:var(--muted);
-}
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
+color:var(--red);
 }
 
 .card{
 background:var(--card);
 padding:25px;
 border-radius:12px;
+margin-bottom:15px;
 }
 
 .card h3{
-color:var(--red);
 margin-bottom:10px;
 }
 
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
 footer{
+margin-top:80px;
 background:#111827;
-padding:40px;
+padding:50px;
 text-align:center;
 color:var(--muted);
-margin-top:50px;
+}
+
+.badge{
+display:inline-block;
+background:#ef4444;
+padding:5px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+margin-bottom:10px;
 }
 
 @media(max-width:800px){
 
-.event{
-flex-direction:column;
-align-items:flex-start;
-gap:10px;
-}
-
 .hero h1{
 font-size:40px;
+}
+
+.section h2{
+font-size:28px;
 }
 
 }
@@ -161,20 +169,20 @@ font-size:40px;
 
 <header>
 
-<div class="container">
+<div class="header-inner">
 
 <div class="logo">
-TVSPORT
+TV<span>SPORT</span>
 </div>
 
 <nav>
 
-<a href="#">I DAG</a>
-<a href="#">PREMIER LEAGUE</a>
-<a href="#">FORMEL 1</a>
-<a href="#">LANGRENN</a>
-<a href="#">SKISKYTING</a>
-<a href="#">ALPINT</a>
+<a href="#idag">I DAG</a>
+<a href="#premierleague">PREMIER LEAGUE</a>
+<a href="#formel1">FORMEL 1</a>
+<a href="#langrenn">LANGRENN</a>
+<a href="#skiskyting">SKISKYTING</a>
+<a href="#alpint">ALPINT</a>
 
 </nav>
 
@@ -184,55 +192,152 @@ TVSPORT
 
 <section class="hero">
 
-<h1>SPORT PÅ TV</h1>
+<h1>TVSPORT</h1>
 
 <p>
-Din guide til Premier League, Formel 1,
-Langrenn, Skiskyting og Alpint.
+Premier League, Formel 1, Langrenn,
+Skiskyting og Alpint samlet på ett sted.
 </p>
 
 </section>
 
-<section class="section">
+<div class="container">
 
-<h2>Dagens sendinger</h2>
+<section id="idag" class="section">
 
-<div class="event">
-<div>
-<div class="sport">⚽ Premier League</div>
-<div>Kamper og TV-tider</div>
-</div>
-<div class="channel">Viaplay</div>
-</div>
+<h2>Dagens Høydepunkter</h2>
 
-<div class="event">
-<div>
-<div class="sport">🏎 Formel 1</div>
-<div>Neste kvalifisering og løp</div>
-</div>
-<div class="channel">V Sport Motor</div>
+<div class="grid">
+
+<div class="card">
+<div class="badge">PREMIER LEAGUE</div>
+<h3>Kamper og TV-tider</h3>
+<p>Oversikt over dagens kamper.</p>
 </div>
 
-<div class="event">
-<div>
-<div class="sport">🎿 Langrenn</div>
-<div>Verdenscup</div>
-</div>
-<div class="channel">NRK</div>
+<div class="card">
+<div class="badge">FORMEL 1</div>
+<h3>Neste Grand Prix</h3>
+<p>Kvalifisering, sprint og løp.</p>
 </div>
 
-<div class="event">
-<div>
-<div class="sport">🎯 Skiskyting</div>
-<div>Verdenscup</div>
-</div>
-<div class="channel">NRK</div>
+<div class="card">
+<div class="badge">LANGRENN</div>
+<h3>Verdenscup</h3>
+<p>Renn og program.</p>
 </div>
 
-<div class="event">
-<div>
-<div class="sport">⛷ Alpint</div>
-<div>Verdenscup</div>
+<div class="card">
+<div class="badge">SKISKYTING</div>
+<h3>Neste konkurranser</h3>
+<p>Program og resultater.</p>
 </div>
-<div class="channel">TV3</div>
-</div
+
+<div class="card">
+<div class="badge">ALPINT</div>
+<h3>Verdenscup</h3>
+<p>Program og TV-sendinger.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="premierleague" class="section">
+
+<h2>⚽ Premier League</h2>
+
+<div class="card">
+
+<h3>Premier League på TV</h3>
+
+<p>
+Kamper, TV-tider, tabell,
+resultater og terminliste.
+</p>
+
+</div>
+
+</section>
+
+<section id="formel1" class="section">
+
+<h2>🏎 Formel 1</h2>
+
+<div class="card">
+
+<h3>Formel 1 Kalender</h3>
+
+<p>
+Kvalifisering, sprintløp,
+løp og stillinger.
+</p>
+
+</div>
+
+</section>
+
+<section id="langrenn" class="section">
+
+<h2>🎿 Langrenn</h2>
+
+<div class="card">
+
+<h3>Verdenscup Langrenn</h3>
+
+<p>
+Rennkalender,
+TV-guide og resultater.
+</p>
+
+</div>
+
+</section>
+
+<section id="skiskyting" class="section">
+
+<h2>🎯 Skiskyting</h2>
+
+<div class="card">
+
+<h3>Verdenscup Skiskyting</h3>
+
+<p>
+Program,
+resultater og TV-sendinger.
+</p>
+
+</div>
+
+</section>
+
+<section id="alpint" class="section">
+
+<h2>⛷ Alpint</h2>
+
+<div class="card">
+
+<h3>Verdenscup Alpint</h3>
+
+<p>
+Kalender,
+TV-guide og resultater.
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+TVSPORT © 2026<br><br>
+
+Din TV-guide for:
+Premier League • Formel 1 • Langrenn • Skiskyting • Alpint
+
+</footer>
+
+</body>
+</html>
