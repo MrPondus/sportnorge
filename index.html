@@ -2,20 +2,19 @@
 <html lang="no">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TvSport - Sport på TV</title>
+<title>TVSPORT</title>
 
 <style>
 
 :root{
 --bg:#0f172a;
 --card:#1e293b;
---header:#111827;
 --red:#ef4444;
---text:#ffffff;
+--header:#111827;
+--text:#fff;
 --muted:#94a3b8;
 }
 
@@ -23,7 +22,7 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+font-family:Arial,sans-serif;
 }
 
 body{
@@ -36,48 +35,38 @@ background:var(--header);
 border-bottom:3px solid var(--red);
 position:sticky;
 top:0;
-z-index:100;
 }
 
-.header-inner{
-max-width:1400px;
+.container{
+max-width:1300px;
 margin:auto;
 padding:20px;
 }
 
 .logo{
-font-size:38px;
+font-size:42px;
 font-weight:900;
 color:var(--red);
 }
 
-.logo span{
-color:white;
-}
-
 nav{
 display:flex;
-gap:12px;
 flex-wrap:wrap;
+gap:10px;
 margin-top:15px;
 }
 
 nav a{
-background:#1f2937;
-padding:10px 16px;
+background:#1e293b;
+padding:10px 15px;
 border-radius:8px;
 text-decoration:none;
 color:white;
-font-size:14px;
-font-weight:600;
-}
-
-nav a:hover{
-background:var(--red);
+font-weight:bold;
 }
 
 .hero{
-padding:60px 20px;
+padding:80px 20px;
 text-align:center;
 background:linear-gradient(
 135deg,
@@ -87,122 +76,79 @@ background:linear-gradient(
 }
 
 .hero h1{
-font-size:54px;
-margin-bottom:15px;
+font-size:60px;
 }
 
 .hero p{
-font-size:20px;
+margin-top:10px;
 color:var(--muted);
 }
 
-.days{
-display:flex;
-overflow:auto;
-gap:10px;
-padding:20px;
-background:#111827;
-}
-
-.day{
-background:#1e293b;
-padding:12px 18px;
-border-radius:8px;
-white-space:nowrap;
-font-weight:700;
-}
-
-.container{
-max-width:1400px;
+.section{
+padding:40px 20px;
+max-width:1300px;
 margin:auto;
-padding:30px 20px;
 }
 
-.filters{
-display:flex;
-gap:10px;
-overflow:auto;
-margin-bottom:25px;
-}
-
-.filter{
-background:#1e293b;
-padding:10px 20px;
-border-radius:999px;
-white-space:nowrap;
-font-weight:600;
-}
-
-.events{
-display:grid;
-gap:15px;
+.section h2{
+margin-bottom:20px;
+font-size:32px;
 }
 
 .event{
-display:grid;
-grid-template-columns:120px 1fr 150px;
-gap:20px;
-align-items:center;
 background:var(--card);
 padding:20px;
 border-radius:12px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-.time{
-font-size:28px;
-font-weight:800;
-color:var(--red);
-}
-
-.title{
+.sport{
 font-size:22px;
-font-weight:700;
-margin-bottom:5px;
-}
-
-.league{
-color:var(--muted);
+font-weight:bold;
 }
 
 .channel{
-text-align:right;
-font-weight:700;
+color:var(--muted);
 }
 
-.section-title{
-font-size:32px;
-margin-bottom:20px;
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:12px;
+}
+
+.card h3{
+color:var(--red);
+margin-bottom:10px;
 }
 
 footer{
-margin-top:60px;
 background:#111827;
 padding:40px;
 text-align:center;
 color:var(--muted);
+margin-top:50px;
 }
 
-@media(max-width:900px){
-
-.hero h1{
-font-size:38px;
-}
+@media(max-width:800px){
 
 .event{
-grid-template-columns:1fr;
-text-align:left;
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
 }
 
-.channel{
-text-align:left;
-}
-
-.time{
-font-size:24px;
-}
-
-.title{
-font-size:18px;
+.hero h1{
+font-size:40px;
 }
 
 }
@@ -215,19 +161,21 @@ font-size:18px;
 
 <header>
 
-<div class="header-inner">
+<div class="container">
 
 <div class="logo">
-TV<span>SPORT</span>
+TVSPORT
 </div>
 
 <nav>
+
 <a href="#">I DAG</a>
 <a href="#">PREMIER LEAGUE</a>
 <a href="#">FORMEL 1</a>
 <a href="#">LANGRENN</a>
 <a href="#">SKISKYTING</a>
 <a href="#">ALPINT</a>
+
 </nav>
 
 </div>
@@ -239,157 +187,52 @@ TV<span>SPORT</span>
 <h1>SPORT PÅ TV</h1>
 
 <p>
-Premier League, Formel 1, Langrenn,
-Skiskyting og Alpint samlet på ett sted.
+Din guide til Premier League, Formel 1,
+Langrenn, Skiskyting og Alpint.
 </p>
 
 </section>
 
-<div class="days">
+<section class="section">
 
-<div class="day">I DAG</div>
-<div class="day">I MORGEN</div>
-<div class="day">TIRSDAG</div>
-<div class="day">ONSDAG</div>
-<div class="day">TORSDAG</div>
-<div class="day">FREDAG</div>
-
-</div>
-
-<div class="container">
-
-<div class="filters">
-
-<div class="filter">Alle</div>
-<div class="filter">Premier League</div>
-<div class="filter">Formel 1</div>
-<div class="filter">Langrenn</div>
-<div class="filter">Skiskyting</div>
-<div class="filter">Alpint</div>
-
-</div>
-
-<h2 class="section-title">
-Dagens sendinger
-</h2>
-
-<div class="events">
+<h2>Dagens sendinger</h2>
 
 <div class="event">
-
-<div class="time">
-16:30
-</div>
-
 <div>
-<div class="title">
-Premier League
+<div class="sport">⚽ Premier League</div>
+<div>Kamper og TV-tider</div>
 </div>
-<div class="league">
-Kampinformasjon kommer fra API
-</div>
-</div>
-
-<div class="channel">
-Viaplay
-</div>
-
+<div class="channel">Viaplay</div>
 </div>
 
 <div class="event">
-
-<div class="time">
-19:00
-</div>
-
 <div>
-<div class="title">
-Formel 1
+<div class="sport">🏎 Formel 1</div>
+<div>Neste kvalifisering og løp</div>
 </div>
-<div class="league">
-Neste sesjon
-</div>
-</div>
-
-<div class="channel">
-V Sport
-</div>
-
+<div class="channel">V Sport Motor</div>
 </div>
 
 <div class="event">
-
-<div class="time">
-11:30
-</div>
-
 <div>
-<div class="title">
-Langrenn Verdenscup
+<div class="sport">🎿 Langrenn</div>
+<div>Verdenscup</div>
 </div>
-<div class="league">
-Renninformasjon
-</div>
-</div>
-
-<div class="channel">
-NRK
-</div>
-
+<div class="channel">NRK</div>
 </div>
 
 <div class="event">
-
-<div class="time">
-14:15
-</div>
-
 <div>
-<div class="title">
-Skiskyting Verdenscup
+<div class="sport">🎯 Skiskyting</div>
+<div>Verdenscup</div>
 </div>
-<div class="league">
-Neste konkurranse
-</div>
-</div>
-
-<div class="channel">
-NRK
-</div>
-
+<div class="channel">NRK</div>
 </div>
 
 <div class="event">
-
-<div class="time">
-09:30
-</div>
-
 <div>
-<div class="title">
-Alpint Verdenscup
+<div class="sport">⛷ Alpint</div>
+<div>Verdenscup</div>
 </div>
-<div class="league">
-Neste konkurranse
-</div>
-
-</div>
-
-<div class="channel">
-TV3
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<footer>
-
-TVSPORT © 2026
-
-</footer>
-
-</body>
-</html>
+<div class="channel">TV3</div>
+</div
